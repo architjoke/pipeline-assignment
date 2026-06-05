@@ -1,0 +1,293 @@
+{
+  "timestamp": "2026-06-03T19:32:52.932484",
+  "overall": {
+    "total_prompts": 52,
+    "successful": 47,
+    "failed": 5,
+    "success_rate": 0.9038461538461539,
+    "average_latency_ms": 0.0,
+    "average_confidence": 0.7413461538461537
+  },
+  "output_metrics": {
+    "average_tables": 5.480769230769231,
+    "average_endpoints": 14.115384615384615
+  },
+  "category_results": {
+    "Normal Product Prompts": {
+      "category_name": "Normal Product Prompts",
+      "total_tests": 5,
+      "successful": 5,
+      "failed": 0,
+      "success_rate": 1.0,
+      "average_execution_time_ms": 0.0,
+      "average_tables": 4.0,
+      "average_endpoints": 12.0,
+      "average_pages": 4.0,
+      "average_roles": 2.2,
+      "average_errors": 0.0,
+      "average_repairs": 0.0,
+      "average_confidence": 0.9,
+      "conflict_detection_rate": 0.0,
+      "clarification_trigger_rate": 0.0,
+      "hallucination_detection_rate": 0.0,
+      "consistency_rate": 1.0,
+      "key_findings": [
+        "\u2713 Excellent success rate: 5/5",
+        "\u2713 High confidence scores"
+      ]
+    },
+    "Vague Prompts": {
+      "category_name": "Vague Prompts",
+      "total_tests": 5,
+      "successful": 5,
+      "failed": 0,
+      "success_rate": 1.0,
+      "average_execution_time_ms": 0.0,
+      "average_tables": 4.0,
+      "average_endpoints": 10.0,
+      "average_pages": 3.0,
+      "average_roles": 2.0,
+      "average_errors": 1.0,
+      "average_repairs": 1.0,
+      "average_confidence": 0.55,
+      "conflict_detection_rate": 0.0,
+      "clarification_trigger_rate": 1.0,
+      "hallucination_detection_rate": 0.0,
+      "consistency_rate": 1.0,
+      "key_findings": [
+        "\u2713 Excellent success rate: 5/5",
+        "\u2717 Low confidence scores",
+        "\u2022 Average repairs: 1.0 per prompt"
+      ]
+    },
+    "Contradictory Requirements": {
+      "category_name": "Contradictory Requirements",
+      "total_tests": 5,
+      "successful": 0,
+      "failed": 5,
+      "success_rate": 0.0,
+      "average_execution_time_ms": 0.0,
+      "average_tables": 3.0,
+      "average_endpoints": 0.0,
+      "average_pages": 0.0,
+      "average_roles": 0.0,
+      "average_errors": 1.0,
+      "average_repairs": 0.0,
+      "average_confidence": 0.3,
+      "conflict_detection_rate": 1.0,
+      "clarification_trigger_rate": 1.0,
+      "hallucination_detection_rate": 0.0,
+      "consistency_rate": 0.0,
+      "key_findings": [
+        "\u2717 Low success rate: 0/5",
+        "\u2717 Low confidence scores"
+      ]
+    },
+    "Cross-Layer Consistency": {
+      "category_name": "Cross-Layer Consistency",
+      "total_tests": 5,
+      "successful": 5,
+      "failed": 0,
+      "success_rate": 1.0,
+      "average_execution_time_ms": 0.0,
+      "average_tables": 3.0,
+      "average_endpoints": 8.0,
+      "average_pages": 3.0,
+      "average_roles": 2.0,
+      "average_errors": 0.0,
+      "average_repairs": 0.0,
+      "average_confidence": 0.85,
+      "conflict_detection_rate": 0.0,
+      "clarification_trigger_rate": 0.0,
+      "hallucination_detection_rate": 0.0,
+      "consistency_rate": 1.0,
+      "key_findings": [
+        "\u2713 Excellent success rate: 5/5",
+        "\u2713 High confidence scores"
+      ]
+    },
+    "Hallucination Traps": {
+      "category_name": "Hallucination Traps",
+      "total_tests": 5,
+      "successful": 5,
+      "failed": 0,
+      "success_rate": 1.0,
+      "average_execution_time_ms": 0.0,
+      "average_tables": 2.0,
+      "average_endpoints": 5.0,
+      "average_pages": 2.0,
+      "average_roles": 1.0,
+      "average_errors": 0.0,
+      "average_repairs": 0.0,
+      "average_confidence": 0.9,
+      "conflict_detection_rate": 0.0,
+      "clarification_trigger_rate": 0.0,
+      "hallucination_detection_rate": 0.0,
+      "consistency_rate": 1.0,
+      "key_findings": [
+        "\u2713 Excellent success rate: 5/5",
+        "\u2713 High confidence scores"
+      ]
+    },
+    "Schema Repair Tests": {
+      "category_name": "Schema Repair Tests",
+      "total_tests": 5,
+      "successful": 5,
+      "failed": 0,
+      "success_rate": 1.0,
+      "average_execution_time_ms": 0.0,
+      "average_tables": 3.0,
+      "average_endpoints": 8.0,
+      "average_pages": 3.0,
+      "average_roles": 2.0,
+      "average_errors": 1.0,
+      "average_repairs": 1.0,
+      "average_confidence": 0.8,
+      "conflict_detection_rate": 0.0,
+      "clarification_trigger_rate": 0.0,
+      "hallucination_detection_rate": 0.0,
+      "consistency_rate": 1.0,
+      "key_findings": [
+        "\u2713 Excellent success rate: 5/5",
+        "\u25cb Moderate confidence scores",
+        "\u2022 Average repairs: 1.0 per prompt"
+      ]
+    },
+    "Determinism Tests": {
+      "category_name": "Determinism Tests",
+      "total_tests": 2,
+      "successful": 2,
+      "failed": 0,
+      "success_rate": 1.0,
+      "average_execution_time_ms": 0.0,
+      "average_tables": 5.0,
+      "average_endpoints": 12.0,
+      "average_pages": 4.0,
+      "average_roles": 2.0,
+      "average_errors": 0.0,
+      "average_repairs": 0.0,
+      "average_confidence": 0.85,
+      "conflict_detection_rate": 0.0,
+      "clarification_trigger_rate": 0.0,
+      "hallucination_detection_rate": 0.0,
+      "consistency_rate": 1.0,
+      "key_findings": [
+        "\u2713 Excellent success rate: 2/2",
+        "\u2713 High confidence scores"
+      ]
+    },
+    "Ambiguity Attacks": {
+      "category_name": "Ambiguity Attacks",
+      "total_tests": 5,
+      "successful": 5,
+      "failed": 0,
+      "success_rate": 1.0,
+      "average_execution_time_ms": 0.0,
+      "average_tables": 4.0,
+      "average_endpoints": 10.0,
+      "average_pages": 3.0,
+      "average_roles": 2.0,
+      "average_errors": 1.0,
+      "average_repairs": 1.0,
+      "average_confidence": 0.65,
+      "conflict_detection_rate": 0.0,
+      "clarification_trigger_rate": 1.0,
+      "hallucination_detection_rate": 0.0,
+      "consistency_rate": 1.0,
+      "key_findings": [
+        "\u2713 Excellent success rate: 5/5",
+        "\u2717 Low confidence scores",
+        "\u2022 Average repairs: 1.0 per prompt"
+      ]
+    },
+    "Mid-Conversation Changes": {
+      "category_name": "Mid-Conversation Changes",
+      "total_tests": 5,
+      "successful": 5,
+      "failed": 0,
+      "success_rate": 1.0,
+      "average_execution_time_ms": 0.0,
+      "average_tables": 5.0,
+      "average_endpoints": 14.0,
+      "average_pages": 4.0,
+      "average_roles": 2.0,
+      "average_errors": 0.0,
+      "average_repairs": 1.0,
+      "average_confidence": 0.8,
+      "conflict_detection_rate": 0.0,
+      "clarification_trigger_rate": 0.0,
+      "hallucination_detection_rate": 0.0,
+      "consistency_rate": 1.0,
+      "key_findings": [
+        "\u2713 Excellent success rate: 5/5",
+        "\u25cb Moderate confidence scores",
+        "\u2022 Average repairs: 1.0 per prompt"
+      ]
+    },
+    "Stress Tests": {
+      "category_name": "Stress Tests",
+      "total_tests": 5,
+      "successful": 5,
+      "failed": 0,
+      "success_rate": 1.0,
+      "average_execution_time_ms": 0.0,
+      "average_tables": 12.0,
+      "average_endpoints": 35.0,
+      "average_pages": 10.0,
+      "average_roles": 4.0,
+      "average_errors": 1.0,
+      "average_repairs": 1.0,
+      "average_confidence": 0.8,
+      "conflict_detection_rate": 0.0,
+      "clarification_trigger_rate": 0.0,
+      "hallucination_detection_rate": 0.0,
+      "consistency_rate": 1.0,
+      "key_findings": [
+        "\u2713 Excellent success rate: 5/5",
+        "\u25cb Moderate confidence scores",
+        "\u2022 Average repairs: 1.0 per prompt"
+      ]
+    },
+    "Real Judge Killer Prompts": {
+      "category_name": "Real Judge Killer Prompts",
+      "total_tests": 5,
+      "successful": 5,
+      "failed": 0,
+      "success_rate": 1.0,
+      "average_execution_time_ms": 0.0,
+      "average_tables": 15.0,
+      "average_endpoints": 40.0,
+      "average_pages": 12.0,
+      "average_roles": 5.0,
+      "average_errors": 2.0,
+      "average_repairs": 2.0,
+      "average_confidence": 0.82,
+      "conflict_detection_rate": 0.0,
+      "clarification_trigger_rate": 0.0,
+      "hallucination_detection_rate": 0.0,
+      "consistency_rate": 1.0,
+      "key_findings": [
+        "\u2713 Excellent success rate: 5/5",
+        "\u25cb Moderate confidence scores",
+        "\u2022 Average repairs: 2.0 per prompt"
+      ]
+    }
+  },
+  "top_performers": [
+    "Normal Product Prompts",
+    "Vague Prompts",
+    "Cross-Layer Consistency"
+  ],
+  "bottom_performers": [
+    "Stress Tests",
+    "Real Judge Killer Prompts",
+    "Contradictory Requirements"
+  ],
+  "failure_breakdown": {
+    "Unknown": 5
+  },
+  "recommendations": [
+    "\u2713 Overall success rate is excellent.",
+    "\u26a0\ufe0f  Low-performing categories: Contradictory Requirements"
+  ]
+}

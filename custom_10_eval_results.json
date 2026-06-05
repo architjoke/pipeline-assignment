@@ -1,0 +1,102 @@
+{
+  "stats": {
+    "total": 10,
+    "success": 9,
+    "conflicts_detected": 1,
+    "clarifications_requested": 10,
+    "repairs_applied": 0,
+    "avg_time_ms": 1.7955303192138672
+  },
+  "results": {
+    "Vague": {
+      "success": true,
+      "conflict_detected": false,
+      "clarification_required": true,
+      "repairs": 0,
+      "time_ms": 14.93978500366211,
+      "errors": 0,
+      "notes": "Success"
+    },
+    "Conflicting": {
+      "success": true,
+      "conflict_detected": false,
+      "clarification_required": true,
+      "repairs": 0,
+      "time_ms": 0.9996891021728516,
+      "errors": 0,
+      "notes": "Success"
+    },
+    "Incomplete": {
+      "success": true,
+      "conflict_detected": false,
+      "clarification_required": true,
+      "repairs": 0,
+      "time_ms": 0.0,
+      "errors": 0,
+      "notes": "Success"
+    },
+    "Overloaded": {
+      "success": true,
+      "conflict_detected": false,
+      "clarification_required": true,
+      "repairs": 0,
+      "time_ms": 0.99945068359375,
+      "errors": 0,
+      "notes": "Success"
+    },
+    "Ambiguous Role": {
+      "success": true,
+      "conflict_detected": false,
+      "clarification_required": true,
+      "repairs": 0,
+      "time_ms": 0.0,
+      "errors": 0,
+      "notes": "Success"
+    },
+    "Underspecified Auth": {
+      "success": true,
+      "conflict_detected": false,
+      "clarification_required": true,
+      "repairs": 0,
+      "time_ms": 0.0,
+      "errors": 0,
+      "notes": "Success"
+    },
+    "Invalid JSON Stress": {
+      "success": true,
+      "conflict_detected": false,
+      "clarification_required": true,
+      "repairs": 0,
+      "time_ms": 0.0,
+      "errors": 0,
+      "notes": "Success"
+    },
+    "Business Logic Trap": {
+      "success": false,
+      "conflict_detected": true,
+      "clarification_required": true,
+      "repairs": 0,
+      "time_ms": 1.016378402709961,
+      "errors": 1,
+      "notes": "contradictory_requirements"
+    },
+    "Cross-Layer Consistency": {
+      "success": true,
+      "conflict_detected": false,
+      "clarification_required": true,
+      "repairs": 0,
+      "time_ms": 0.0,
+      "errors": 0,
+      "notes": "Success"
+    },
+    "Runtime Awareness": {
+      "success": true,
+      "conflict_detected": false,
+      "clarification_required": true,
+      "repairs": 0,
+      "time_ms": 0.0,
+      "errors": 0,
+      "notes": "Success"
+    }
+  }
+}

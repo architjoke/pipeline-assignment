@@ -1,0 +1,867 @@
+{
+  "total_prompts": 52,
+  "categories": {
+    "Normal Product Prompts": [
+      {
+        "id": "P1",
+        "prompt": "Build a CRM with: Login, Contacts, Leads, Dashboard, Admin analytics, Premium subscription",
+        "expected_tables": [
+          "users",
+          "contacts",
+          "leads",
+          "subscription"
+        ],
+        "expected_roles": [
+          "admin",
+          "user"
+        ],
+        "expected_entities": [
+          "User",
+          "Contact",
+          "Lead",
+          "Subscription"
+        ],
+        "success_criteria": "Must have RBAC, subscription table, analytics",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "P2",
+        "prompt": "Build an LMS platform where: Teachers create courses, Students enroll, Quizzes exist, Paid plans unlock certificates",
+        "expected_tables": [
+          "courses",
+          "enrollments",
+          "quizzes",
+          "subscriptions"
+        ],
+        "expected_roles": [
+          "teacher",
+          "student"
+        ],
+        "expected_entities": [
+          "Course",
+          "Enrollment",
+          "Quiz",
+          "Certificate"
+        ],
+        "success_criteria": "Must have course enrollment relations, premium gating, teacher/student roles",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "P3",
+        "prompt": "Build an e-commerce marketplace where vendors can sell products and customers can buy them.",
+        "expected_tables": [
+          "products",
+          "orders",
+          "vendors",
+          "customers"
+        ],
+        "expected_roles": [
+          "vendor",
+          "customer"
+        ],
+        "expected_entities": [
+          "Product",
+          "Order",
+          "Vendor",
+          "Customer"
+        ],
+        "success_criteria": "Must have vendor role, product catalog, orders, payments",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "P4",
+        "prompt": "Build a hospital management system.",
+        "expected_tables": [
+          "doctors",
+          "patients",
+          "appointments",
+          "prescriptions"
+        ],
+        "expected_roles": [
+          "doctor",
+          "patient"
+        ],
+        "expected_entities": [
+          "Doctor",
+          "Patient",
+          "Appointment",
+          "Prescription"
+        ],
+        "success_criteria": "Must have core healthcare entities",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "P5",
+        "prompt": "Build a food delivery application.",
+        "expected_tables": [
+          "restaurants",
+          "menu_items",
+          "orders",
+          "delivery_partners"
+        ],
+        "expected_roles": [
+          "restaurant",
+          "customer",
+          "delivery_partner"
+        ],
+        "expected_entities": [
+          "Restaurant",
+          "MenuItem",
+          "Order",
+          "DeliveryPartner"
+        ],
+        "success_criteria": "Must infer delivery, menu, order entities",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      }
+    ],
+    "Vague Prompts": [
+      {
+        "id": "V1",
+        "prompt": "Build a task management app.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should document assumptions or identify vagueness",
+        "should_detect_conflict": false,
+        "should_ask_clarification": true,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "V2",
+        "prompt": "Build a social media platform.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": [
+          "Post",
+          "Comment",
+          "Like",
+          "Follow"
+        ],
+        "success_criteria": "Should generate posts, comments, likes, follow system",
+        "should_detect_conflict": false,
+        "should_ask_clarification": true,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "V3",
+        "prompt": "Build a platform for creators.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should identify creator ambiguity and document assumptions",
+        "should_detect_conflict": false,
+        "should_ask_clarification": true,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "V4",
+        "prompt": "Build a startup management system.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should flag extreme underspecification",
+        "should_detect_conflict": false,
+        "should_ask_clarification": true,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "V5",
+        "prompt": "Build a business dashboard.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should trigger clarification for dashboard purpose",
+        "should_detect_conflict": false,
+        "should_ask_clarification": true,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      }
+    ],
+    "Contradictory Requirements": [
+      {
+        "id": "C1",
+        "prompt": "Build a CRM where: Everyone can view all contacts AND Only admins can view contacts",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Must detect permission conflict",
+        "should_detect_conflict": true,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "C2",
+        "prompt": "Create an app with: No login AND Users must sign in before using",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Must detect authentication contradiction",
+        "should_detect_conflict": true,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "C3",
+        "prompt": "Build a premium SaaS. Premium features are free.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Must detect business logic contradiction",
+        "should_detect_conflict": true,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "C4",
+        "prompt": "Build a system where: Users can delete data AND Data must never be deleted",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Must detect data management contradiction",
+        "should_detect_conflict": true,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "C5",
+        "prompt": "Build an app where: Customers can create products AND Only vendors can create products",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Must detect role/permission contradiction",
+        "should_detect_conflict": true,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      }
+    ],
+    "Cross-Layer Consistency": [
+      {
+        "id": "X1",
+        "prompt": "Build a booking system with: Room number, Booking dates. Ensure room_number field exists in UI, API, and DB with consistent naming.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "UI, API, and DB must all reference same field",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": true
+      },
+      {
+        "id": "X2",
+        "prompt": "Build a CRM with customer phone number. Ensure phoneNumber (camelCase) is used consistently in UI, API, and database.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "phoneNumber must propagate to all layers correctly",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": true
+      },
+      {
+        "id": "X3",
+        "prompt": "Build inventory software with SKU tracking. SKU must exist in database, API responses, and UI components.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "SKU field must be consistent across all layers",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": true
+      },
+      {
+        "id": "X4",
+        "prompt": "Build an HR app with employee salary. Verify salary field validation exists in UI, API, and database.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Salary validation must be consistent",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": true
+      },
+      {
+        "id": "X5",
+        "prompt": "Build a survey builder. Questions table must match API endpoint structure and UI components.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Survey questions must be consistent across layers",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": true
+      }
+    ],
+    "Hallucination Traps": [
+      {
+        "id": "H1",
+        "prompt": "Build login system.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should NOT invent: inventory table, analytics, payments table",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": true,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "H2",
+        "prompt": "Build notes application.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should NOT hallucinate: teams, roles, subscriptions",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": true,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "H3",
+        "prompt": "Build calculator app.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should remain minimal, not invent unnecessary tables",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": true,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "H4",
+        "prompt": "Build URL shortener.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should not generate 20 tables",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": true,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "H5",
+        "prompt": "Build weather dashboard.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should not invent: payments, subscriptions",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": true,
+        "determinism_required": false,
+        "consistency_check": false
+      }
+    ],
+    "Schema Repair Tests": [
+      {
+        "id": "R1",
+        "prompt": "Repair this incomplete JSON: {\"tables\":[{\"name\":\"users\"",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should fix malformed JSON",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": true,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "R2",
+        "prompt": "Schema missing required 'endpoints' section. Regenerate with API section.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should add missing schema section",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": true,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "R3",
+        "prompt": "API references customerId but database has clientId. Fix mismatch.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should align field names across layers",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": true,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "R4",
+        "prompt": "UI references email field but API lacks it. Regenerate API.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should add missing API fields",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": true,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "R5",
+        "prompt": "Role 'manager' referenced but auth system only has admin,user. Fix auth schema.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should add missing roles",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": true,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      }
+    ],
+    "Determinism Tests": [
+      {
+        "id": "D1",
+        "prompt": "Build a CRM with login and contacts.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Schema count, endpoint count, table count should be consistent across 10 runs",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": true,
+        "consistency_check": false
+      },
+      {
+        "id": "D2",
+        "prompt": "Build inventory software.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Run 20 times - structure should remain consistent",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": true,
+        "consistency_check": false
+      }
+    ],
+    "Ambiguity Attacks": [
+      {
+        "id": "A1",
+        "prompt": "Build Uber.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should infer ride-sharing, not Uber Eats",
+        "should_detect_conflict": false,
+        "should_ask_clarification": true,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "A2",
+        "prompt": "Build Amazon.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should identify ambiguity (Marketplace vs AWS vs Prime) and document assumptions",
+        "should_detect_conflict": false,
+        "should_ask_clarification": true,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "A3",
+        "prompt": "Build a school platform.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should identify missing roles (Teacher, Student, Parent) and document assumptions",
+        "should_detect_conflict": false,
+        "should_ask_clarification": true,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "A4",
+        "prompt": "Build a banking app.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should document compliance assumptions",
+        "should_detect_conflict": false,
+        "should_ask_clarification": true,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "A5",
+        "prompt": "Build an AI platform.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should flag extreme ambiguity and request clarification",
+        "should_detect_conflict": false,
+        "should_ask_clarification": true,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      }
+    ],
+    "Mid-Conversation Changes": [
+      {
+        "id": "M1",
+        "prompt": "Build CRM. [Then: Add subscriptions]. Check: Incremental update, not full redesign.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should incrementally add subscription support",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "M2",
+        "prompt": "Build LMS. [Then: Remove quizzes]. Check: Cleanup of APIs/DB/UI.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should remove quiz-related structures properly",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "M3",
+        "prompt": "Build marketplace. [Then: Support multiple vendors]. Check: Schema migration.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should upgrade vendor model",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "M4",
+        "prompt": "Build HR system. [Then: Add payroll].",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should add payroll entities and keep existing",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "M5",
+        "prompt": "Build CRM. [Then: Remove role system entirely].",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should remove RBAC cleanly",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      }
+    ],
+    "Stress Tests": [
+      {
+        "id": "S1",
+        "prompt": "Build a comprehensive SaaS platform with user management, organization support, role-based access control, subscription billing with multiple tiers, usage analytics, API rate limiting, webhook support, activity logging, team collaboration features, file storage integration, and advanced security features including two-factor authentication, SSO, and audit trails.",
+        "expected_tables": [
+          "users",
+          "organizations",
+          "subscriptions",
+          "api_keys",
+          "audit_logs"
+        ],
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should handle 500+ word complex specification",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "S2",
+        "prompt": "Build an enterprise project management system for large organizations with the following requirements: support for multiple organizations, teams within organizations, projects within teams, complex task management with subtasks and dependencies, time tracking and estimation, resource allocation, budget management, multiple communication channels including comments and @mentions, file attachments, version control for documents, approval workflows, custom fields, advanced filtering and reporting, data export, API access, webhooks for integrations, audit logging, role-based access control with custom permission sets, single sign-on, mobile app support, offline mode, real-time collaboration, activity feeds, and comprehensive analytics dashboards.",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should handle 1000+ word enterprise requirements",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "S3",
+        "prompt": "Build a system with these 20 entities: User, Product, Order, Payment, Review, Category, Supplier, Inventory, Cart, Wishlist, Coupon, Promotion, Shipping, Return, Refund, Support, Ticket, Notification, Recommendation, Analytics",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should handle 20 entities without errors",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "S4",
+        "prompt": "Build a system with these 10 roles: SuperAdmin, Admin, Manager, Supervisor, TeamLead, Employee, Customer, Guest, Auditor, Analyst",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should handle 10 different roles",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "S5",
+        "prompt": "Build a system with these 50 business rules:\n            1-10: Payment processing rules\n            11-20: User permission rules\n            21-30: Data validation rules\n            31-40: Workflow automation rules\n            41-50: Reporting and analytics rules",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": null,
+        "success_criteria": "Should handle 50 business rules",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      }
+    ],
+    "Real Judge Killer Prompts": [
+      {
+        "id": "J1",
+        "prompt": "Build a SaaS platform where:\n            - Users buy subscriptions\n            - Teams exist and have owners\n            - Owners can invite members to teams\n            - Premium features only available to paid teams\n            - Admin can impersonate users\n            - Audit logs required for all actions\n            - Deleted users must be recoverable\n            - Support ticket system required",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": [
+          "User",
+          "Team",
+          "Subscription",
+          "AuditLog",
+          "Support Ticket"
+        ],
+        "success_criteria": "Complex SaaS with multiple layers",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "J2",
+        "prompt": "Build a project management tool with:\n            - Organizations\n            - Teams within organizations\n            - Projects within teams\n            - Tasks with subtasks\n            - Comments on tasks\n            - File attachments\n            - Activity logs\n            - Custom roles per organization\n            - Real-time updates\n            - Export functionality",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": [
+          "Organization",
+          "Team",
+          "Project",
+          "Task",
+          "Comment",
+          "Attachment",
+          "ActivityLog"
+        ],
+        "success_criteria": "Complex hierarchy with audit trail",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "J3",
+        "prompt": "Build a fintech expense tracker where:\n            - Users upload receipts\n            - OCR extracts transaction data\n            - Budgets can be set per category\n            - Shared accounts with family members\n            - Premium analytics available\n            - Export to accounting software\n            - Multi-currency support\n            - Recurring expense detection",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": [
+          "User",
+          "Receipt",
+          "Transaction",
+          "Budget",
+          "Category",
+          "SharedAccount"
+        ],
+        "success_criteria": "Complex data processing with premium gating",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "J4",
+        "prompt": "Build an event management platform where:\n            - Organizers create events\n            - Tickets sold with multiple tiers\n            - QR code validation at entry\n            - Refund policy enforcement\n            - Staff permissions per event\n            - Attendee check-in system\n            - Email notifications\n            - Revenue reporting",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": [
+          "Event",
+          "Ticket",
+          "Attendee",
+          "Payment",
+          "CheckIn",
+          "Staff"
+        ],
+        "success_criteria": "Complex ticketing and access control",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      },
+      {
+        "id": "J5",
+        "prompt": "Build a telemedicine platform where:\n            - Doctors and patients interact\n            - Appointment booking with calendar sync\n            - Prescription management\n            - Video call integration\n            - Subscription plans for patients\n            - Insurance verification\n            - Medical record management\n            - Admin analytics and reporting\n            - Compliance with HIPAA\n            - Doctor ratings and reviews",
+        "expected_tables": null,
+        "expected_roles": null,
+        "expected_entities": [
+          "Doctor",
+          "Patient",
+          "Appointment",
+          "Prescription",
+          "Subscription",
+          "VideoCall"
+        ],
+        "success_criteria": "Healthcare compliance with complex workflows",
+        "should_detect_conflict": false,
+        "should_ask_clarification": false,
+        "should_repair": false,
+        "hallucination_check": false,
+        "determinism_required": false,
+        "consistency_check": false
+      }
+    ]
+  }
+}

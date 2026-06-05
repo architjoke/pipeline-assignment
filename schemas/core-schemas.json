@@ -1,0 +1,330 @@
+{
+  "schemas": {
+    "Entity": {
+      "type": "object",
+      "required": ["id", "name", "attributes", "relationships"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique entity identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "Entity name (e.g., 'User', 'Contact')"
+        },
+        "attributes": {
+          "type": "object",
+          "description": "Entity fields",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["type", "required"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["string", "number", "boolean", "date", "enum", "reference", "array"]
+              },
+              "required": { "type": "boolean" },
+              "unique": { "type": "boolean" },
+              "default": {},
+              "validation": { "type": "object" },
+              "enumValues": { "type": "array" }
+            }
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "target"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["one-to-one", "one-to-many", "many-to-many"]
+              },
+              "target": { "type": "string" },
+              "cascade": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "DatabaseSchema": {
+      "type": "object",
+      "required": ["entities", "consistency"],
+      "properties": {
+        "entities": {
+          "type": "array",
+          "items": { "$ref": "#/schemas/Entity" },
+          "minItems": 1
+        },
+        "consistency": {
+          "type": "object",
+          "properties": {
+            "foreignKeyConstraints": { "type": "array" },
+            "uniqueConstraints": { "type": "array" },
+            "cascadeRules": { "type": "array" }
+          }
+        }
+      }
+    },
+    "APIEndpoint": {
+      "type": "object",
+      "required": ["path", "method", "entity", "action", "auth", "validation"],
+      "properties": {
+        "path": { "type": "string" },
+        "method": {
+          "type": "string",
+          "enum": ["GET", "POST", "PUT", "DELETE", "PATCH"]
+        },
+        "entity": { "type": "string" },
+        "action": {
+          "type": "string",
+          "enum": ["create", "read", "update", "delete", "list", "custom"]
+        },
+        "auth": {
+          "type": "object",
+          "required": ["required", "roles"],
+          "properties": {
+            "required": { "type": "boolean" },
+            "roles": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "validation": {
+          "type": "object",
+          "properties": {
+            "requestSchema": { "type": "object" },
+            "responseSchema": { "type": "object" }
+          }
+        },
+        "businessLogic": {
+          "type": "object",
+          "properties": {
+            "preHook": { "type": "string" },
+            "postHook": { "type": "string" }
+          }
+        }
+      }
+    },
+    "APISchema": {
+      "type": "object",
+      "required": ["endpoints", "consistency"],
+      "properties": {
+        "endpoints": {
+          "type": "array",
+          "items": { "$ref": "#/schemas/APIEndpoint" },
+          "minItems": 1
+        },
+        "consistency": {
+          "type": "object",
+          "properties": {
+            "fieldMappings": {
+              "type": "object",
+              "description": "Maps API response fields to DB entity attributes"
+            },
+            "roleDefinitions": { "type": "array" }
+          }
+        }
+      }
+    },
+    "UIComponent": {
+      "type": "object",
+      "required": ["id", "type", "bindings"],
+      "properties": {
+        "id": { "type": "string" },
+        "type": {
+          "type": "string",
+          "enum": ["form", "table", "detail", "list", "dashboard", "custom"]
+        },
+        "bindings": {
+          "type": "object",
+          "description": "Maps component to API endpoints and DB fields"
+        },
+        "permissions": { "type": "array", "items": { "type": "string" } },
+        "layout": { "type": "object" }
+      }
+    },
+    "UIPage": {
+      "type": "object",
+      "required": ["id", "path", "components", "auth"],
+      "properties": {
+        "id": { "type": "string" },
+        "path": { "type": "string" },
+        "name": { "type": "string" },
+        "components": {
+          "type": "array",
+          "items": { "$ref": "#/schemas/UIComponent" }
+        },
+        "auth": {
+          "type": "object",
+          "required": ["required", "roles"],
+          "properties": {
+            "required": { "type": "boolean" },
+            "roles": { "type": "array" }
+          }
+        },
+        "workflow": { "type": "array" }
+      }
+    },
+    "UISchema": {
+      "type": "object",
+      "required": ["pages", "consistency"],
+      "properties": {
+        "pages": {
+          "type": "array",
+          "items": { "$ref": "#/schemas/UIPage" },
+          "minItems": 1
+        },
+        "consistency": {
+          "type": "object",
+          "properties": {
+            "componentToEndpointMap": { "type": "object" },
+            "endpointToFieldMap": { "type": "object" }
+          }
+        }
+      }
+    },
+    "Role": {
+      "type": "object",
+      "required": ["id", "name", "permissions"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["resource", "action"],
+            "properties": {
+              "resource": { "type": "string" },
+              "action": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "AuthSchema": {
+      "type": "object",
+      "required": ["roles", "permissions", "gating"],
+      "properties": {
+        "roles": {
+          "type": "array",
+          "items": { "$ref": "#/schemas/Role" },
+          "minItems": 1
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "description"],
+            "properties": {
+              "id": { "type": "string" },
+              "description": { "type": "string" }
+            }
+          }
+        },
+        "gating": {
+          "type": "object",
+          "description": "Feature gating by role, plan, etc."
+        }
+      }
+    },
+    "BusinessLogic": {
+      "type": "object",
+      "properties": {
+        "workflows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "trigger", "actions"],
+            "properties": {
+              "id": { "type": "string" },
+              "trigger": { "type": "string" },
+              "actions": { "type": "array" }
+            }
+          }
+        },
+        "featureGating": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["feature", "gatingRule"],
+            "properties": {
+              "feature": { "type": "string" },
+              "gatingRule": { "type": "object" }
+            }
+          }
+        },
+        "validationRules": { "type": "array" }
+      }
+    },
+    "IntermediateRepresentation": {
+      "type": "object",
+      "required": ["intent", "entities", "flows", "roles"],
+      "properties": {
+        "intent": {
+          "type": "object",
+          "properties": {
+            "summary": { "type": "string" },
+            "features": { "type": "array" },
+            "audiences": { "type": "array" }
+          }
+        },
+        "entities": {
+          "type": "array",
+          "description": "Core business objects"
+        },
+        "flows": {
+          "type": "array",
+          "description": "User workflows and interactions"
+        },
+        "roles": {
+          "type": "array",
+          "description": "User roles and responsibilities"
+        },
+        "assumptions": {
+          "type": "array",
+          "description": "Documented assumptions for ambiguous inputs"
+        }
+      }
+    },
+    "GeneratedConfig": {
+      "type": "object",
+      "required": ["database", "api", "ui", "auth", "businessLogic"],
+      "properties": {
+        "database": { "$ref": "#/schemas/DatabaseSchema" },
+        "api": { "$ref": "#/schemas/APISchema" },
+        "ui": { "$ref": "#/schemas/UISchema" },
+        "auth": { "$ref": "#/schemas/AuthSchema" },
+        "businessLogic": { "$ref": "#/schemas/BusinessLogic" }
+      }
+    },
+    "ValidationResult": {
+      "type": "object",
+      "required": ["valid", "errors", "warnings"],
+      "properties": {
+        "valid": { "type": "boolean" },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "layer", "message"],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": ["syntax", "schema", "consistency", "logic"]
+              },
+              "layer": {
+                "type": "string",
+                "enum": ["database", "api", "ui", "auth", "cross-layer"]
+              },
+              "message": { "type": "string" },
+              "path": { "type": "string" }
+            }
+          }
+        },
+        "warnings": { "type": "array" },
+        "consistencyIssues": { "type": "array" }
+      }
+    }
+  }
+}

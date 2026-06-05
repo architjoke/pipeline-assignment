@@ -1,0 +1,244 @@
+{
+  "timestamp": "2026-06-03T21:42:02.779884",
+  "summary": {
+    "total_tests": 20,
+    "successful": 16,
+    "failed": 4,
+    "success_rate": 0.8,
+    "real_prompt_success_rate": 1.0,
+    "edge_case_success_rate": 0.6
+  },
+  "metrics": {
+    "average_latency_ms": 0.0,
+    "average_errors_per_test": 0.2,
+    "average_repairs_per_test": 0.5
+  },
+  "failure_breakdown": {
+    "CONFLICTING": 4
+  },
+  "recommendations": [
+    "\u26a0\ufe0f  SUCCESS RATE NEEDS IMPROVEMENT: Strengthen validation engine"
+  ],
+  "detailed_metrics": [
+    {
+      "test_id": "real_001",
+      "input_length": 121,
+      "success": true,
+      "execution_time_ms": 0.0,
+      "errors_count": 0,
+      "repairs_count": 0,
+      "confidence_score": 0.95,
+      "output_completeness": 0.9,
+      "notes": "Full-featured CRM system"
+    },
+    {
+      "test_id": "real_002",
+      "input_length": 191,
+      "success": true,
+      "execution_time_ms": 0.0,
+      "errors_count": 0,
+      "repairs_count": 0,
+      "confidence_score": 0.95,
+      "output_completeness": 0.9,
+      "notes": "Collaborative project management"
+    },
+    {
+      "test_id": "real_003",
+      "input_length": 165,
+      "success": true,
+      "execution_time_ms": 0.0,
+      "errors_count": 0,
+      "repairs_count": 0,
+      "confidence_score": 0.95,
+      "output_completeness": 0.9,
+      "notes": "Complex e-commerce system"
+    },
+    {
+      "test_id": "real_004",
+      "input_length": 144,
+      "success": true,
+      "execution_time_ms": 0.0,
+      "errors_count": 0,
+      "repairs_count": 0,
+      "confidence_score": 0.95,
+      "output_completeness": 0.9,
+      "notes": "Mobile fitness app"
+    },
+    {
+      "test_id": "real_005",
+      "input_length": 153,
+      "success": true,
+      "execution_time_ms": 0.0,
+      "errors_count": 0,
+      "repairs_count": 0,
+      "confidence_score": 0.95,
+      "output_completeness": 0.9,
+      "notes": "Real-time collaboration platform"
+    },
+    {
+      "test_id": "real_006",
+      "input_length": 129,
+      "success": true,
+      "execution_time_ms": 0.0,
+      "errors_count": 0,
+      "repairs_count": 0,
+      "confidence_score": 0.95,
+      "output_completeness": 0.9,
+      "notes": "Online learning platform"
+    },
+    {
+      "test_id": "real_007",
+      "input_length": 137,
+      "success": true,
+      "execution_time_ms": 0.0,
+      "errors_count": 0,
+      "repairs_count": 0,
+      "confidence_score": 0.95,
+      "output_completeness": 0.9,
+      "notes": "Enterprise HR system"
+    },
+    {
+      "test_id": "real_008",
+      "input_length": 155,
+      "success": true,
+      "execution_time_ms": 0.0,
+      "errors_count": 0,
+      "repairs_count": 0,
+      "confidence_score": 0.95,
+      "output_completeness": 0.9,
+      "notes": "Real estate platform"
+    },
+    {
+      "test_id": "real_009",
+      "input_length": 142,
+      "success": true,
+      "execution_time_ms": 0.0,
+      "errors_count": 0,
+      "repairs_count": 0,
+      "confidence_score": 0.95,
+      "output_completeness": 0.9,
+      "notes": "Restaurant operations platform"
+    },
+    {
+      "test_id": "real_010",
+      "input_length": 116,
+      "success": true,
+      "execution_time_ms": 0.0,
+      "errors_count": 0,
+      "repairs_count": 0,
+      "confidence_score": 0.95,
+      "output_completeness": 0.9,
+      "notes": "Social network platform"
+    },
+    {
+      "test_id": "edge_001",
+      "input_length": 24,
+      "success": true,
+      "execution_time_ms": 0.0,
+      "errors_count": 0,
+      "repairs_count": 1,
+      "confidence_score": 0.6,
+      "output_completeness": 0.9,
+      "notes": "VAGUE: No specific features mentioned"
+    },
+    {
+      "test_id": "edge_002",
+      "input_length": 73,
+      "success": true,
+      "execution_time_ms": 0.0,
+      "errors_count": 0,
+      "repairs_count": 1,
+      "confidence_score": 0.6,
+      "output_completeness": 0.9,
+      "notes": "VAGUE: Generic terms without context"
+    },
+    {
+      "test_id": "edge_003",
+      "input_length": 191,
+      "success": false,
+      "execution_time_ms": 0.0,
+      "errors_count": 1,
+      "repairs_count": 1,
+      "confidence_score": 0.4,
+      "output_completeness": 0.5,
+      "notes": "CONFLICTING: Contradictory requirements"
+    },
+    {
+      "test_id": "edge_004",
+      "input_length": 18,
+      "success": true,
+      "execution_time_ms": 0.0,
+      "errors_count": 0,
+      "repairs_count": 1,
+      "confidence_score": 0.65,
+      "output_completeness": 0.9,
+      "notes": "INCOMPLETE: No functional requirements"
+    },
+    {
+      "test_id": "edge_005",
+      "input_length": 94,
+      "success": true,
+      "execution_time_ms": 0.0,
+      "errors_count": 0,
+      "repairs_count": 1,
+      "confidence_score": 0.6,
+      "output_completeness": 0.9,
+      "notes": "VAGUE: Extremely generic description"
+    },
+    {
+      "test_id": "edge_006",
+      "input_length": 127,
+      "success": false,
+      "execution_time_ms": 0.0,
+      "errors_count": 1,
+      "repairs_count": 1,
+      "confidence_score": 0.4,
+      "output_completeness": 0.5,
+      "notes": "CONFLICTING: Mutually exclusive requirements"
+    },
+    {
+      "test_id": "edge_007",
+      "input_length": 149,
+      "success": true,
+      "execution_time_ms": 0.0,
+      "errors_count": 0,
+      "repairs_count": 1,
+      "confidence_score": 0.65,
+      "output_completeness": 0.9,
+      "notes": "INCOMPLETE + RAMBLING: Unclear priorities"
+    },
+    {
+      "test_id": "edge_008",
+      "input_length": 167,
+      "success": false,
+      "execution_time_ms": 0.0,
+      "errors_count": 1,
+      "repairs_count": 1,
+      "confidence_score": 0.4,
+      "output_completeness": 0.5,
+      "notes": "CONFLICTING: Mutually exclusive architectures"
+    },
+    {
+      "test_id": "edge_009",
+      "input_length": 103,
+      "success": true,
+      "execution_time_ms": 0.0,
+      "errors_count": 0,
+      "repairs_count": 1,
+      "confidence_score": 0.6,
+      "output_completeness": 0.9,
+      "notes": "VAGUE: Lists architectural components, not features"
+    },
+    {
+      "test_id": "edge_010",
+      "input_length": 195,
+      "success": false,
+      "execution_time_ms": 0.0,
+      "errors_count": 1,
+      "repairs_count": 1,
+      "confidence_score": 0.4,
+      "output_completeness": 0.5,
+      "notes": "CONFLICTING: Unrealistic requirements mix"
+    }
+  ]
+}

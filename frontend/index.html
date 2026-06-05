@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pipeline Generator — Requirements to Config</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">◇</span>
+        <div>
+          <h1>Multi-Stage Pipeline</h1>
+          <p class="tagline">Natural language → DB · API · UI · Auth schemas</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="badge">4-stage</span>
+        <span class="badge badge-muted">55-prompt trained</span>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="panel input-panel">
+        <label for="prompt">Requirements</label>
+        <textarea
+          id="prompt"
+          rows="8"
+          placeholder="Example: Build a CRM with login, contacts, dashboard, role-based access, and premium subscription with Stripe. Admins can view analytics."
+        ></textarea>
+        <div class="actions">
+          <button type="button" id="generateBtn" class="btn-primary">
+            <span class="btn-label">Generate configuration</span>
+          </button>
+          <button type="button" id="exampleBtn" class="btn-secondary">Load example</button>
+          <button type="button" id="clearBtn" class="btn-ghost">Clear</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel output-panel">
+        <div class="output-header">
+          <label>Generated JSON</label>
+          <div class="output-tools">
+            <button type="button" id="copyBtn" class="btn-ghost btn-sm" disabled>Copy</button>
+            <button type="button" id="downloadBtn" class="btn-ghost btn-sm" disabled>Download</button>
+          </div>
+        </div>
+        <pre id="output" class="json-output" tabindex="0"><code class="placeholder">Submit a prompt to see the full pipeline result here.</code></pre>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Stages: Intent extraction → System design → Schema generation → Refinement</p>
+    </footer>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
