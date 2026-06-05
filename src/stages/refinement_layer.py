@@ -376,7 +376,40 @@ class PipelineOrchestrator:
                 and refinement_result["valid"]
             )
 
+            # --- DB persistence + simple “training” retrieval ---
+            try:
+                from runtime.db_store import save_prompt_run, find_similar_successes
+
+                # Save history (only for successful generations)
+                if success and refinement_result.get("result"):
+                    out = refinement_result.get("result")
+                    save_prompt_run(
+                        prompt=user_input,
+                        success=True,
+                        output=out,
+                        blocked_reason=None,
+                        conflict_detected=False,
+                        clarif_required=False,
+                        duration_seconds=None,
+                        metrics=refinement_result.get("repairs"),
+                    )
+
+                # If confidence is low, reuse the most similar successful output
+                # (keeps behavior stable while still “learning from history”).
+                reuse_output = None
+                if ir is not None and getattr(ir, "confidence_overall", 1.0) < 0.7:
+                    sims = find_similar_successes(user_input, limit=1)
+                    if sims:
+                        reuse_output = sims[0].get("output")
+
+                if reuse_output:
+                    refinement_result["result"] = reuse_output
+            except Exception:
+                # Never block generation if DB is misconfigured.
+                pass
+
             return {
+
                 "success": success,
                 "conflict_detected": False,
                 "clarification_required": ir.clarification_needed,

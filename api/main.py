@@ -32,6 +32,20 @@ app = FastAPI(
     version="1.0.0",
 )
 
+
+@app.on_event("startup")
+def _startup_init_db():
+    """Initialize Postgres tables if DATABASE_URL is configured."""
+    try:
+        from runtime.db_store import init_db
+
+        init_db()
+    except Exception:
+        # If DATABASE_URL isn't set or DB isn't reachable, keep the API working.
+        # This still allows pipeline generation without persistence.
+        pass
+
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -42,6 +56,7 @@ app.add_middleware(
 
 
 class GenerateRequest(BaseModel):
+
     prompt: str = Field(..., min_length=1, description="Natural language requirements")
     verbose: bool = Field(default=True, description="Include pipeline stage metrics")
 
