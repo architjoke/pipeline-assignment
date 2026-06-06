@@ -8,8 +8,8 @@
 
 | | |
 |---|---|
-| **Live URL** | _Deploy and paste your URL here — see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)_ |
-| **GitHub** | _Your repository URL_ |
+| **Live URL** | https://pipeline-assignment.onrender.com
+| **GitHub** | https://github.com/architjoke/pipeline-assignment
 
 **Web app:** enter a prompt → view full JSON (DB, API, UI, Auth schemas + pipeline metrics).
 
